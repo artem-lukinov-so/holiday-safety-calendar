@@ -21,13 +21,13 @@ export function getToday(now = new Date(), search = '') {
 
 export function unlockedCount(today) {
   if (today.month < 12) return 0;
-  if (today.month > 12) return 25;
-  return Math.min(today.day, 25);
+  if (today.month > 12) return 31;
+  return Math.min(today.day, 31);
 }
 
 export function doorState(day, today, openedToday) {
   const unlocked = unlockedCount(today);
-  const afterCountdown = today.month > 12 || (today.month === 12 && today.day > 25);
+  const afterCountdown = today.month > 12;
   if (afterCountdown || day < unlocked) return 'opened';
   if (day === unlocked) return openedToday ? 'opened' : 'available';
   return 'locked';

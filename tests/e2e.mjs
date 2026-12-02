@@ -29,10 +29,10 @@ async function openModalFlow(page, n) {
   await page.waitForSelector('#modal:not([hidden])', { timeout: 8000 });
 }
 
-await t('25 doors; 5 cols desktop, 2 cols phone; no horizontal scroll', async () => {
-  for (const [w, cols] of [[1440, 5], [1024, 5], [768, 5], [375, 2]]) {
+await t('31 doors; 7 cols desktop, 4 tablet, 2 phone; no horizontal scroll', async () => {
+  for (const [w, cols] of [[1440, 7], [1024, 7], [768, 4], [375, 2]]) {
     const { ctx, page } = await fresh({ viewport: { width: w, height: 900 } });
-    assert.equal(await page.locator('.door').count(), 25);
+    assert.equal(await page.locator('.door').count(), 31);
     const ys = [];
     for (let i = 1; i <= cols + 1; i++) ys.push(Math.round((await door(page, i).boundingBox()).y));
     assert.ok(ys.slice(0, cols).every((y) => Math.abs(y - ys[0]) <= 1), `row 1 aligned at ${w}`);
@@ -48,7 +48,7 @@ await t('door states, progress and footer on Dec 2', async () => {
   assert.equal(await door(page, 1).getAttribute('data-state'), 'opened');
   assert.equal(await door(page, 2).getAttribute('data-state'), 'available');
   assert.equal(await door(page, 3).getAttribute('data-state'), 'locked');
-  assert.match(await page.locator('#progress').innerText(), /2 of 25 days unlocked/);
+  assert.match(await page.locator('#progress').innerText(), /2 of 31 days unlocked/);
   assert.match(await page.locator('footer').innerText(), /Everyone and everything is always safe\./);
   assert.equal(await page.locator('#loading').count(), 0);
   assert.equal(errors.length, 0, errors.join('|'));
@@ -153,14 +153,15 @@ await t('Enter and Space open an available door', async () => {
   }
 });
 
-await t('before December all locked; after Dec 25 all opened', async () => {
+await t('before December all locked; on Dec 31 all but the last are open', async () => {
   const a = await fresh({}, '?date=2026-11-20');
-  assert.match(await a.page.locator('#progress').innerText(), /0 of 25 days unlocked/);
-  assert.equal(await a.page.locator('.door[data-state="locked"]').count(), 25);
+  assert.match(await a.page.locator('#progress').innerText(), /0 of 31 days unlocked/);
+  assert.equal(await a.page.locator('.door[data-state="locked"]').count(), 31);
   await a.ctx.close();
-  const b = await fresh({}, '?date=2026-12-28');
-  assert.match(await b.page.locator('#progress').innerText(), /25 of 25 days unlocked/);
-  assert.equal(await b.page.locator('.door[data-state="opened"]').count(), 25);
+  const b = await fresh({}, '?date=2026-12-31');
+  assert.match(await b.page.locator('#progress').innerText(), /31 of 31 days unlocked/);
+  assert.equal(await b.page.locator('.door[data-state="opened"]').count(), 30);
+  assert.equal(await door(b.page, 31).getAttribute('data-state'), 'available');
   await b.ctx.close();
 });
 

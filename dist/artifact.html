@@ -16,7 +16,7 @@ body{
     linear-gradient(180deg,var(--night-0) 0%,var(--night-1) 42%,var(--night-2) 72%,var(--pine) 100%);
   margin:0; min-height:100vh; color:#fff; font-family:var(--body); font-size:16px; line-height:1.5; overflow-x:hidden;
 }
-.page{position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:clamp(28px,5vw,64px) clamp(16px,3vw,32px) 40px}
+.page{position:relative; z-index:2; max-width:1320px; margin:0 auto; padding:clamp(28px,5vw,64px) clamp(16px,3vw,32px) 40px}
 
 /* hero */
 .hero{position:relative; text-align:center; padding-bottom:6px}
@@ -46,13 +46,14 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(2.1rem,6.4vw,4.6
   background:linear-gradient(180deg,rgba(7,27,51,.78),rgba(6,78,59,.5)); border:1px solid rgba(253,230,138,.22);
   box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)}
 .board[hidden]{display:none}
-.grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(10px,1.8vw,20px)}
-@media (max-width:699px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:519px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{--cols:7; --gap:clamp(8px,1.4vw,18px); display:flex; flex-wrap:wrap; justify-content:center; gap:var(--gap)}
+@media (max-width:999px){.grid{--cols:4}}
+@media (max-width:699px){.grid{--cols:3}}
+@media (max-width:519px){.grid{--cols:2}}
 
 .door{
   --c1:var(--red-1); --c2:var(--red-2);
-  position:relative; display:block; width:100%; aspect-ratio:4/5; padding:0; border:0; background:none; color:inherit; font:inherit;
+  position:relative; display:block; width:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); aspect-ratio:4/5; padding:0; border:0; background:none; color:inherit; font:inherit;
   cursor:pointer; perspective:1300px; container-type:inline-size; border-radius:14px; -webkit-tap-highlight-color:transparent;
 }
 .door[data-hue="green"]{--c1:var(--green-1); --c2:var(--green-2)}
@@ -62,8 +63,8 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(2.1rem,6.4vw,4.6
 .recess{position:absolute; inset:0; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5cqw; padding:0 10cqw 8cqw;
   background:radial-gradient(circle at 50% 62%,#FFF3C4 0%,var(--gold-1) 22%,var(--gold-2) 62%,#8a4f06 100%);
   box-shadow:inset 0 7px 16px rgba(0,0,0,.5), inset 0 0 0 3px rgba(0,0,0,.22)}
-.gift-title{font-family:var(--display); font-weight:700; color:#3a2508; text-align:center; font-size:8.6cqw; line-height:1.15; min-height:2.3em;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.gift-title{font-family:var(--display); font-weight:700; color:#3a2508; text-align:center; font-size:9.6cqw; line-height:1.15; min-height:2.3em;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
 
 .panel{position:absolute; inset:0; border-radius:12px; transform-origin:left center; transition:transform .65s cubic-bezier(.3,.75,.2,1), box-shadow .3s;
   background:linear-gradient(155deg,var(--c1),var(--c2)); box-shadow:0 8px 18px rgba(0,0,0,.4), inset 0 0 0 2px rgba(253,230,138,.5), inset 0 -10px 20px rgba(0,0,0,.25), inset 0 8px 14px rgba(255,255,255,.1)}
@@ -99,8 +100,8 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(2.1rem,6.4vw,4.6
 #stage{position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden}
 .gift-flight{z-index:2; transform-origin:center; will-change:transform}
 .star-trail{position:fixed; line-height:1; pointer-events:none; text-shadow:0 0 8px rgba(253,230,138,.9); will-change:transform,opacity}
-.wagger{position:fixed; width:96px; z-index:3; animation:wagger-in .25s cubic-bezier(.2,1.4,.4,1)}
-.wagger svg{display:block; width:96px; height:auto; transform-origin:50% 92%; animation:wag .42s ease-in-out 4 alternate; filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.wagger{position:fixed; width:112px; z-index:3; animation:wagger-in .25s cubic-bezier(.2,1.4,.4,1)}
+.wagger svg{display:block; width:112px; height:auto; transform-origin:50% 80%; animation:wag .42s ease-in-out 4 alternate; filter:drop-shadow(0 0 2px rgba(255,255,255,.75)) drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 .bubble{position:absolute; left:50%; bottom:100%; transform:translateX(-30%); margin-bottom:6px; white-space:nowrap; padding:6px 14px; border-radius:14px; background:#fff; color:var(--red-1); font-family:var(--display); font-weight:700; font-size:1.1rem; box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .bubble::after{content:""; position:absolute; left:30%; top:100%; border:7px solid transparent; border-top-color:#fff}
 @keyframes wagger-in{from{opacity:0; transform:translateY(14px) scale(.8)}to{opacity:1; transform:none}}
@@ -144,7 +145,7 @@ h2{font-family:var(--display); font-size:clamp(1.6rem,4.5vw,2.1rem); line-height
 <main class="page">
   <header class="hero">
     <p class="hero-icons"><span>⛄</span><span class="sp">✨</span><span>🛡️</span></p>
-    <h1>25 Days of Safer Holidays</h1>
+    <h1>31 Days of Safer Holidays</h1>
     <p class="hero-sub">Holiday Safety Calendar</p>
     <p class="hero-copy">Open one door each day in December. Share the message, answer the team question, and help everyone go home safe.</p>
     <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span><span class="sparkle s4">✦</span><span class="sparkle s5">✧</span>
@@ -152,7 +153,7 @@ h2{font-family:var(--display); font-size:clamp(1.6rem,4.5vw,2.1rem); line-height
 
   <section id="progress" class="progress">
     <div class="progress-row"><span id="progress-text"></span><span id="progress-pct"></span></div>
-    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="25" id="progress-bar"><div class="fill" id="progress-fill"></div></div>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="31" id="progress-bar"><div class="fill" id="progress-fill"></div></div>
   </section>
 
   <div id="loading" class="loading">❄ Preparing today's holiday safety calendar...</div>
@@ -205,6 +206,12 @@ const CARDS = [
   { day: 23, title: 'Look Out for One Another', icon: '🤝', message: 'Safety is a team commitment. Notice hazards, offer help, and respectfully intervene before someone gets hurt.', question: 'How can you make someone else safer today?' },
   { day: 24, title: 'Slow Down and Be Present', icon: '⏳', message: 'Rushing increases risk. Give yourself time, focus on one task at a time, and choose the safer path.', question: 'Where can you remove hurry from today?' },
   { day: 25, title: 'Everyone Goes Home Safe', icon: '🎁', message: 'The best holiday gift is having everyone return home safely. Celebrate the choices and controls that protected your team this month.', question: 'What safety habit will you carry into the new year?' },
+  { day: 26, title: 'Clear the Wrapping', icon: '♻️', message: 'After the celebration, clear wrapping paper, boxes, and packaging from walkways and exits. Recycle or dispose of them promptly.', question: 'What leftover clutter can you clear today?' },
+  { day: 27, title: 'Take Decorations Down Safely', icon: '🔌', message: 'Unplug lights before removing them, use a stable ladder, and store cords loosely wound so they are not damaged for next year.', question: 'Is everything unplugged before you take it down?' },
+  { day: 28, title: 'Handle Leftovers Safely', icon: '🥡', message: 'Refrigerate leftovers within two hours, reheat them until steaming hot, and throw out food that has been sitting out too long.', question: 'When did that food go into the refrigerator?' },
+  { day: 29, title: 'Watch for Ice', icon: '🧊', message: 'Cold mornings hide slick spots. Slow down, wear shoes with good traction, use handrails, and take shorter steps on frosty surfaces.', question: 'Where might ice be hiding on your route today?' },
+  { day: 30, title: 'Review Your Safety Plan', icon: '🔔', message: 'Look back at what worked. Test smoke and carbon monoxide alarms, update emergency contacts, and restock first-aid supplies.', question: 'Which alarm or supply needs checking this week?' },
+  { day: 31, title: 'Ring in the New Year Safely', icon: '🎆', message: 'Plan your celebration before it starts. Arrange a safe ride, keep a safe distance from fireworks, and look out for one another until everyone is home.', question: 'What will keep your celebration safe tonight?' },
 ];
 
 const TZ = 'America/Los_Angeles';
@@ -230,13 +237,13 @@ function getToday(now = new Date(), search = '') {
 
 function unlockedCount(today) {
   if (today.month < 12) return 0;
-  if (today.month > 12) return 25;
-  return Math.min(today.day, 25);
+  if (today.month > 12) return 31;
+  return Math.min(today.day, 31);
 }
 
 function doorState(day, today, openedToday) {
   const unlocked = unlockedCount(today);
-  const afterCountdown = today.month > 12 || (today.month === 12 && today.day > 25);
+  const afterCountdown = today.month > 12;
   if (afterCountdown || day < unlocked) return 'opened';
   if (day === unlocked) return openedToday ? 'opened' : 'available';
   return 'locked';
@@ -301,11 +308,35 @@ function update() {
       st === 'available' ? `December ${c.day}, door closed, open it` :
       `December ${c.day}, gift inside: ${c.title}`);
   }
-  $('#progress-text').textContent = `${unlocked} of 25 days unlocked`;
-  $('#progress-pct').textContent = `${Math.round((unlocked / 25) * 100)}%`;
-  $('#progress-fill').style.width = `${(unlocked / 25) * 100}%`;
+  $('#progress-text').textContent = `${unlocked} of 31 days unlocked`;
+  $('#progress-pct').textContent = `${Math.round((unlocked / 31) * 100)}%`;
+  $('#progress-fill').style.width = `${(unlocked / 31) * 100}%`;
   $('#progress-bar').setAttribute('aria-valuenow', String(unlocked));
 }
+
+
+const FINGER_SVG =
+  '<svg viewBox="0 0 124 196" aria-hidden="true">' +
+  '<defs>' +
+  '<linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#D9D9D9"/></linearGradient>' +
+  '<linearGradient id="sl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E53935"/><stop offset=".55" stop-color="#C62828"/><stop offset="1" stop-color="#A81E1E"/></linearGradient>' +
+  '<clipPath id="gc"><path id="gp" d="M44 20C44 11 49 6 55 6C61 6 66 11 66 20L66 50C66 44 70 40 75 40C80 40 84 44 84 50L84 56C84 51 88 48 93 48C98 48 102 52 102 58L102 64C102 60 106 58 109 58C114 58 117 62 117 68L117 108C117 124 108 134 96 138L50 138C40 134 34 126 30 120C20 116 12 104 14 94C16 84 26 80 34 86L44 96Z"/></clipPath>' +
+  '<clipPath id="cc"><rect x="20" y="132" width="98" height="28" rx="14"/></clipPath>' +
+  '<filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
+  '<filter id="dsw" x="-30%" y="-10%" width="150%" height="130%"><feDropShadow dx="-5" dy="5" stdDeviation="2.4" flood-color="#000" flood-opacity=".38"/></filter>' +
+  '</defs>' +
+  '<g filter="url(#dsw)" stroke="#3B1B14" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">' +
+  '<path d="M44 20C44 11 49 6 55 6C61 6 66 11 66 20L66 50C66 44 70 40 75 40C80 40 84 44 84 50L84 56C84 51 88 48 93 48C98 48 102 52 102 58L102 64C102 60 106 58 109 58C114 58 117 62 117 68L117 108C117 124 108 134 96 138L50 138C40 134 34 126 30 120C20 116 12 104 14 94C16 84 26 80 34 86L44 96Z" fill="url(#gw)"/>' +
+  '<rect x="38" y="150" width="68" height="46" fill="url(#sl)"/>' +
+  '<rect x="20" y="132" width="98" height="28" rx="14" fill="url(#gw)"/>' +
+  '</g>' +
+  '<g clip-path="url(#gc)"><path d="M44 20C44 11 49 6 55 6C61 6 66 11 66 20L66 50C66 44 70 40 75 40C80 40 84 44 84 50L84 56C84 51 88 48 93 48C98 48 102 52 102 58L102 64C102 60 106 58 109 58C114 58 117 62 117 68L117 108C117 124 108 134 96 138L50 138C40 134 34 126 30 120C20 116 12 104 14 94C16 84 26 80 34 86L44 96Z" fill="none" stroke="#8b9099" stroke-width="12" opacity=".55" filter="url(#bl)"/></g>' +
+  '<g clip-path="url(#cc)"><rect x="20" y="132" width="98" height="28" rx="14" fill="none" stroke="#8b9099" stroke-width="10" opacity=".5" filter="url(#bl)"/></g>' +
+  '<path d="M44 150L44 192" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" transform="translate(6 0)"/>' +
+  '<g fill="none" stroke="#3B1B14" stroke-width="3.6" stroke-linecap="round"><path d="M66 52L66 80"/><path d="M84 58L84 86"/><path d="M102 66L102 90"/><path d="M45 98C51 104 55 112 56 124" stroke-width="2.6" opacity=".75"/></g>' +
+  '<rect x="38" y="150" width="68" height="46" fill="none" stroke="#3B1B14" stroke-width="4.5" stroke-linejoin="round"/>' +
+  '<rect x="20" y="132" width="98" height="28" rx="14" fill="none" stroke="#3B1B14" stroke-width="4.5"/>' +
+  '</svg>';
 
 /* ---------- gift ceremony ---------- */
 function emitStar(x, y, spread = 14, dist = null) {
@@ -388,21 +419,9 @@ function showNotYet(b, day) {
   const r = b.getBoundingClientRect();
   const el = document.createElement('div');
   el.className = 'wagger';
-  el.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - 48), innerWidth - 104)}px`;
-  el.style.top = `${Math.max(56, r.top + r.height * 0.22)}px`;
-  el.innerHTML =
-    '<span class="bubble">Not yet</span>' +
-    '<svg viewBox="0 0 100 150" aria-hidden="true">' +
-    '<rect x="27" y="108" width="46" height="42" rx="7" fill="#B91C1C"/>' +
-    '<rect x="20" y="94" width="60" height="20" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="28" y="56" width="46" height="44" rx="15" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="66" y="58" width="11" height="22" rx="5.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="55" y="52" width="13" height="26" rx="6.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="44" y="50" width="13" height="26" rx="6.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="26" y="6" width="16" height="70" rx="8" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<path d="M29.5 20 q4.5 -3 9 0" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>' +
-    '<ellipse cx="55" cy="86" rx="16" ry="8" transform="rotate(-24 55 86)" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '</svg>';
+  el.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - 56), innerWidth - 120)}px`;
+  el.style.top = `${Math.max(60, Math.min(r.top + r.height * 0.1, innerHeight - 190))}px`;
+  el.innerHTML = '<span class="bubble">Not yet</span>' + FINGER_SVG;
   stage.appendChild(el);
   setTimeout(() => el.remove(), 2100);
 }

@@ -57,11 +57,35 @@ function update() {
       st === 'available' ? `December ${c.day}, door closed, open it` :
       `December ${c.day}, gift inside: ${c.title}`);
   }
-  $('#progress-text').textContent = `${unlocked} of 25 days unlocked`;
-  $('#progress-pct').textContent = `${Math.round((unlocked / 25) * 100)}%`;
-  $('#progress-fill').style.width = `${(unlocked / 25) * 100}%`;
+  $('#progress-text').textContent = `${unlocked} of 31 days unlocked`;
+  $('#progress-pct').textContent = `${Math.round((unlocked / 31) * 100)}%`;
+  $('#progress-fill').style.width = `${(unlocked / 31) * 100}%`;
   $('#progress-bar').setAttribute('aria-valuenow', String(unlocked));
 }
+
+
+const FINGER_SVG =
+  '<svg viewBox="0 0 124 196" aria-hidden="true">' +
+  '<defs>' +
+  '<linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#D9D9D9"/></linearGradient>' +
+  '<linearGradient id="sl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E53935"/><stop offset=".55" stop-color="#C62828"/><stop offset="1" stop-color="#A81E1E"/></linearGradient>' +
+  '<clipPath id="gc"><path id="gp" d="M44 20C44 11 49 6 55 6C61 6 66 11 66 20L66 50C66 44 70 40 75 40C80 40 84 44 84 50L84 56C84 51 88 48 93 48C98 48 102 52 102 58L102 64C102 60 106 58 109 58C114 58 117 62 117 68L117 108C117 124 108 134 96 138L50 138C40 134 34 126 30 120C20 116 12 104 14 94C16 84 26 80 34 86L44 96Z"/></clipPath>' +
+  '<clipPath id="cc"><rect x="20" y="132" width="98" height="28" rx="14"/></clipPath>' +
+  '<filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
+  '<filter id="dsw" x="-30%" y="-10%" width="150%" height="130%"><feDropShadow dx="-5" dy="5" stdDeviation="2.4" flood-color="#000" flood-opacity=".38"/></filter>' +
+  '</defs>' +
+  '<g filter="url(#dsw)" stroke="#3B1B14" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">' +
+  '<path d="M44 20C44 11 49 6 55 6C61 6 66 11 66 20L66 50C66 44 70 40 75 40C80 40 84 44 84 50L84 56C84 51 88 48 93 48C98 48 102 52 102 58L102 64C102 60 106 58 109 58C114 58 117 62 117 68L117 108C117 124 108 134 96 138L50 138C40 134 34 126 30 120C20 116 12 104 14 94C16 84 26 80 34 86L44 96Z" fill="url(#gw)"/>' +
+  '<rect x="38" y="150" width="68" height="46" fill="url(#sl)"/>' +
+  '<rect x="20" y="132" width="98" height="28" rx="14" fill="url(#gw)"/>' +
+  '</g>' +
+  '<g clip-path="url(#gc)"><path d="M44 20C44 11 49 6 55 6C61 6 66 11 66 20L66 50C66 44 70 40 75 40C80 40 84 44 84 50L84 56C84 51 88 48 93 48C98 48 102 52 102 58L102 64C102 60 106 58 109 58C114 58 117 62 117 68L117 108C117 124 108 134 96 138L50 138C40 134 34 126 30 120C20 116 12 104 14 94C16 84 26 80 34 86L44 96Z" fill="none" stroke="#8b9099" stroke-width="12" opacity=".55" filter="url(#bl)"/></g>' +
+  '<g clip-path="url(#cc)"><rect x="20" y="132" width="98" height="28" rx="14" fill="none" stroke="#8b9099" stroke-width="10" opacity=".5" filter="url(#bl)"/></g>' +
+  '<path d="M44 150L44 192" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" transform="translate(6 0)"/>' +
+  '<g fill="none" stroke="#3B1B14" stroke-width="3.6" stroke-linecap="round"><path d="M66 52L66 80"/><path d="M84 58L84 86"/><path d="M102 66L102 90"/><path d="M45 98C51 104 55 112 56 124" stroke-width="2.6" opacity=".75"/></g>' +
+  '<rect x="38" y="150" width="68" height="46" fill="none" stroke="#3B1B14" stroke-width="4.5" stroke-linejoin="round"/>' +
+  '<rect x="20" y="132" width="98" height="28" rx="14" fill="none" stroke="#3B1B14" stroke-width="4.5"/>' +
+  '</svg>';
 
 /* ---------- gift ceremony ---------- */
 function emitStar(x, y, spread = 14, dist = null) {
@@ -144,21 +168,9 @@ function showNotYet(b, day) {
   const r = b.getBoundingClientRect();
   const el = document.createElement('div');
   el.className = 'wagger';
-  el.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - 48), innerWidth - 104)}px`;
-  el.style.top = `${Math.max(56, r.top + r.height * 0.22)}px`;
-  el.innerHTML =
-    '<span class="bubble">Not yet</span>' +
-    '<svg viewBox="0 0 100 150" aria-hidden="true">' +
-    '<rect x="27" y="108" width="46" height="42" rx="7" fill="#B91C1C"/>' +
-    '<rect x="20" y="94" width="60" height="20" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="28" y="56" width="46" height="44" rx="15" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="66" y="58" width="11" height="22" rx="5.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="55" y="52" width="13" height="26" rx="6.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="44" y="50" width="13" height="26" rx="6.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<rect x="26" y="6" width="16" height="70" rx="8" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '<path d="M29.5 20 q4.5 -3 9 0" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>' +
-    '<ellipse cx="55" cy="86" rx="16" ry="8" transform="rotate(-24 55 86)" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
-    '</svg>';
+  el.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - 56), innerWidth - 120)}px`;
+  el.style.top = `${Math.max(60, Math.min(r.top + r.height * 0.1, innerHeight - 190))}px`;
+  el.innerHTML = '<span class="bubble">Not yet</span>' + FINGER_SVG;
   stage.appendChild(el);
   setTimeout(() => el.remove(), 2100);
 }
