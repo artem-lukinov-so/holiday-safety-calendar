@@ -18,7 +18,9 @@ Add `?date=YYYY-MM-DD`, for example `dist/index.html?date=2026-12-18`.
 ```bash
 npm run build       # writes dist/index.html (CSS and JS inlined)
 npm run test:unit   # date logic and content
-npm run test:e2e    # builds, then drives the page in Chromium (needs Playwright)
+npm install         # once: installs Playwright
+npx playwright install chromium   # once: downloads the test browser
+npm run test:e2e    # builds, then drives the page in Chromium
 ```
 Source lives in `src/`: `data.js` (the 31 messages), `logic.js` (date rules), `app.js` (UI), `styles.css`, `index.html`.
 
