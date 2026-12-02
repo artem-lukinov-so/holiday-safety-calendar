@@ -1,13 +1,13 @@
 # 25 Days of Safer Holidays
 
-A festive advent calendar of 25 workplace and holiday safety messages. Each door hides a gift box; open today's door, watch the gift fly out, and read the safety message and team question inside.
+A festive holiday countdown calendar of 25 workplace and holiday safety messages. Each door hides a gift box; open today's door, watch the gift fly out, and read the safety message and team question inside.
 
 It is one self-contained static page. There is no server, database or login.
 
 ## How it behaves
 - Dates use `America/Los_Angeles`. Past days show open doors with the gift inside, and anyone can reopen a gift to reread it.
 - Today's door is closed and glowing. Clicking it opens the door and the gift flies to the middle of the screen and unwraps.
-- Future doors are closed. Clicking one makes Santa wag a finger: "Not yet".
+- Future doors are closed. Clicking one shows a gloved finger wagging: "Not yet".
 - Before December every door is closed. After December 25 every door is open.
 - The only thing remembered is whether *you* opened today's door, stored in your own browser.
 

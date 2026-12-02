@@ -101,15 +101,15 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(2.1rem,6.4vw,4.6
 .gift .tag{position:absolute; left:50%; bottom:9%; transform:translateX(-50%); width:36%; aspect-ratio:1; border-radius:50%; background:#FFFBEB; display:grid; place-items:center; font-size:21cqw; line-height:1; box-shadow:0 2px 4px rgba(0,0,0,.35)}
 .gift .tag:empty{display:none}
 
-/* flight + stars + santa */
+/* flight + stars + finger wag */
 #stage{position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden}
 .gift-flight{z-index:2; transform-origin:center; will-change:transform}
 .star-trail{position:fixed; line-height:1; pointer-events:none; text-shadow:0 0 8px rgba(253,230,138,.9); will-change:transform,opacity}
-.santa{position:fixed; width:96px; z-index:3; animation:santa-in .25s cubic-bezier(.2,1.4,.4,1)}
-.santa svg{display:block; width:96px; height:auto; transform-origin:50% 92%; animation:wag .42s ease-in-out 4 alternate; filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.wagger{position:fixed; width:96px; z-index:3; animation:wagger-in .25s cubic-bezier(.2,1.4,.4,1)}
+.wagger svg{display:block; width:96px; height:auto; transform-origin:50% 92%; animation:wag .42s ease-in-out 4 alternate; filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 .bubble{position:absolute; left:50%; bottom:100%; transform:translateX(-30%); margin-bottom:6px; white-space:nowrap; padding:6px 14px; border-radius:14px; background:#fff; color:var(--red-1); font-family:var(--display); font-weight:700; font-size:1.1rem; box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .bubble::after{content:""; position:absolute; left:30%; top:100%; border:7px solid transparent; border-top-color:#fff}
-@keyframes santa-in{from{opacity:0; transform:translateY(14px) scale(.8)}to{opacity:1; transform:none}}
+@keyframes wagger-in{from{opacity:0; transform:translateY(14px) scale(.8)}to{opacity:1; transform:none}}
 @keyframes wag{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 
 /* modal */
@@ -150,7 +150,7 @@ h2{font-family:var(--display); font-size:clamp(1.6rem,4.5vw,2.1rem); line-height
 
 <main class="page">
   <header class="hero">
-    <p class="hero-icons"><span>🎄</span><span class="sp">✨</span><span>🛡️</span></p>
+    <p class="hero-icons"><span>⛄</span><span class="sp">✨</span><span>🛡️</span></p>
     <h1>25 Days of Safer Holidays</h1>
     <p class="hero-sub">Holiday Safety Calendar</p>
     <p class="hero-copy">Open one door each day in December. Share the message, answer the team question, and help everyone go home safe.</p>
@@ -243,8 +243,8 @@ function unlockedCount(today) {
 
 function doorState(day, today, openedToday) {
   const unlocked = unlockedCount(today);
-  const afterAdvent = today.month > 12 || (today.month === 12 && today.day > 25);
-  if (afterAdvent || day < unlocked) return 'opened';
+  const afterCountdown = today.month > 12 || (today.month === 12 && today.day > 25);
+  if (afterCountdown || day < unlocked) return 'opened';
   if (day === unlocked) return openedToday ? 'opened' : 'available';
   return 'locked';
 }
@@ -389,12 +389,12 @@ function openToday(b, day) {
 }
 
 function showNotYet(b, day) {
-  if ($('.santa')) return;
+  if ($('.wagger')) return;
   b.classList.add('rattle');
   setTimeout(() => b.classList.remove('rattle'), 520);
   const r = b.getBoundingClientRect();
   const el = document.createElement('div');
-  el.className = 'santa';
+  el.className = 'wagger';
   el.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - 48), innerWidth - 104)}px`;
   el.style.top = `${Math.max(56, r.top + r.height * 0.22)}px`;
   el.innerHTML =

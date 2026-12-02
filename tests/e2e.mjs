@@ -132,14 +132,14 @@ await t('opened state survives reload; works with storage blocked', async () => 
   await b.ctx.close();
 });
 
-await t('future door: Santa wags a finger, says Not yet, no modal', async () => {
+await t('future door: a gloved finger wags, says Not yet, no modal', async () => {
   const { ctx, page } = await fresh();
   await door(page, 3).click();
-  await page.waitForSelector('.santa', { timeout: 1500 });
-  assert.match(await page.locator('.santa').innerText(), /Not yet/);
+  await page.waitForSelector('.wagger', { timeout: 1500 });
+  assert.match(await page.locator('.wagger').innerText(), /Not yet/);
   assert.equal(await page.locator('#modal:not([hidden])').count(), 0);
   assert.equal(await door(page, 3).getAttribute('data-state'), 'locked');
-  await page.waitForSelector('.santa', { state: 'detached', timeout: 3500 });
+  await page.waitForSelector('.wagger', { state: 'detached', timeout: 3500 });
   await ctx.close();
 });
 

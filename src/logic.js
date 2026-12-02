@@ -27,8 +27,8 @@ export function unlockedCount(today) {
 
 export function doorState(day, today, openedToday) {
   const unlocked = unlockedCount(today);
-  const afterAdvent = today.month > 12 || (today.month === 12 && today.day > 25);
-  if (afterAdvent || day < unlocked) return 'opened';
+  const afterCountdown = today.month > 12 || (today.month === 12 && today.day > 25);
+  if (afterCountdown || day < unlocked) return 'opened';
   if (day === unlocked) return openedToday ? 'opened' : 'available';
   return 'locked';
 }

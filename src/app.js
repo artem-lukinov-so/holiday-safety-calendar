@@ -138,12 +138,12 @@ function openToday(b, day) {
 }
 
 function showNotYet(b, day) {
-  if ($('.santa')) return;
+  if ($('.wagger')) return;
   b.classList.add('rattle');
   setTimeout(() => b.classList.remove('rattle'), 520);
   const r = b.getBoundingClientRect();
   const el = document.createElement('div');
-  el.className = 'santa';
+  el.className = 'wagger';
   el.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - 48), innerWidth - 104)}px`;
   el.style.top = `${Math.max(56, r.top + r.height * 0.22)}px`;
   el.innerHTML =
