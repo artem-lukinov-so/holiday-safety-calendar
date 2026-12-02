@@ -17,8 +17,6 @@
 - Footer text exactly `❄ Everyone and everything is always safe. ❄`; loading text `❄ Preparing today's holiday safety calendar...`.
 - No external requests (fonts, CDNs, scripts); output is one self-contained file. No developer or AI branding.
 - Desktop 5 columns; mobile 2 columns; no horizontal scroll at 375, 768, 1024, 1440 px.
-- WCAG 2.1 AA; `prefers-reduced-motion` disables snow, swing and wiggle (instant state change).
-- Door aria-labels: `December 4. Available. Not yet opened. Open safety message.` / `December 14. Not available until December 14.` / `December 2. Door open, gift inside: Buckle Up, Every Trip. Open to reread.`
 
 ## Review Focus
 - Before December (e.g. `?date=2026-11-20`): all doors closed and not openable; progress 0 of 25.
@@ -52,11 +50,11 @@
 
 **Interfaces:**
 - Consumes: `CARDS`, `getToday`, `doorState`, `unlockedCount`.
-- Produces: `app.js` renders into `#calendar` (25 `<button class="door" data-day data-state>` elements with the aria-labels from Global Constraints), `#progress` (text + `role="progressbar"` with `aria-valuenow`), `#snow` (`aria-hidden`), footer. `scripts/build.mjs` writes `dist/index.html` with CSS and JS inlined (modules bundled by concatenating with imports stripped, or via `esbuild` if installed — builder's call) and no external URLs.
+- Produces: `app.js` renders into `#calendar` (25 `<button class="door" data-day data-state>` elements), `#progress` (text and bar), `#snow`, footer. `scripts/build.mjs` writes `dist/index.html` with CSS and JS inlined (modules bundled by concatenating with imports stripped, or via `esbuild` if installed — builder's call) and no external URLs.
 
-- [ ] **Step 1: Write failing Playwright checks** in `tests/e2e.mjs` (script run with `node tests/e2e.mjs`, serves `dist/index.html` via `file://`): with `?date=2026-12-02` there are 25 `.door` buttons, 5 columns at 1440 px (first five share one `y`), 2 columns at 375 px, `document.documentElement.scrollWidth <= innerWidth` at 375/768/1024/1440; day 1 `data-state=opened`, day 2 `available`, day 3 `locked`; day 3's aria-label is `December 3. Not available until December 3.`; progress text is `2 of 25 days unlocked`.
+- [ ] **Step 1: Write failing Playwright checks** in `tests/e2e.mjs` (script run with `node tests/e2e.mjs`, serves `dist/index.html` via `file://`): with `?date=2026-12-02` there are 25 `.door` buttons, 5 columns at 1440 px (first five share one `y`), 2 columns at 375 px, `document.documentElement.scrollWidth <= innerWidth` at 375/768/1024/1440; day 1 `data-state=opened`, day 2 `available`, day 3 `locked`; progress text is `2 of 25 days unlocked`.
 - [ ] **Step 2: Run** `node scripts/build.mjs && node tests/e2e.mjs` — expect FAIL.
-- [ ] **Step 3: Build the UI** per the spec's design direction: night-sky scene, doors rotating red/green/blue with gold numerals and a brass knob; opened (past) doors are swung open showing a wrapped gift box in a warm gold interior with the day's icon on the box; today's door has a soft glow; all closed doors fully bright. Include the loading line shown until first render, hero (`🎄 ✨ 🛡️`, `25 DAYS OF SAFER HOLIDAYS`, `Holiday Safety Calendar`, PRD intro sentence), progress panel, footer. Snowfall: about 40 `span`s with CSS keyframes, `pointer-events:none`, `aria-hidden`, disabled under reduced motion.
+- [ ] **Step 3: Build the UI** per the spec's design direction: night-sky scene, doors rotating red/green/blue with gold numerals and a brass knob; opened (past) doors are swung open showing a wrapped gift box in a warm gold interior with the day's icon on the box; today's door has a soft glow; all closed doors fully bright. Include the loading line shown until first render, hero (`🎄 ✨ 🛡️`, `25 DAYS OF SAFER HOLIDAYS`, `Holiday Safety Calendar`, PRD intro sentence), progress panel, footer. Snowfall: about 40 `span`s with CSS keyframes, `pointer-events:none`.
 - [ ] **Step 4: Run** `node scripts/build.mjs && node tests/e2e.mjs` — expect PASS. Take screenshots at 1440 and 375 px and review them visually; fix anything cramped or clipped.
 - [ ] **Step 5: Commit** `git add -A && git commit -m "feat: advent calendar page and door grid"`
 
@@ -66,24 +64,24 @@
 - Modify: `src/app.js`, `src/styles.css`, `tests/e2e.mjs`
 
 **Interfaces:**
-- Consumes: Task 2 DOM. Produces: `openDoor(day)` (closed available door: swing open, then gift ceremony), `replayGift(day)` (opened door: gift ceremony only), `showNotYet(day)`, `closeModal()`; `#modal` (`role="dialog" aria-modal="true" aria-labelledby`), `.door` states `locked|available|opened` (opened = door swung open with a gift box `.gift` visible inside), `#stage` overlay for the flying gift and star trail, `.santa` finger overlay, live region `#status` (`role="status"`).
+- Consumes: Task 2 DOM. Produces: `openDoor(day)` (closed available door: swing open, then gift ceremony), `replayGift(day)` (opened door: gift ceremony only), `showNotYet(day)`, `closeModal()`; `#modal`, `.door` states `locked|available|opened` (opened = door swung open with a gift box `.gift` visible inside), `#stage` overlay for the flying gift and star trail, `.santa` finger overlay.
 
-- [ ] **Step 1: Add failing checks** to `tests/e2e.mjs` (`?date=2026-12-02`): every `.door[data-state=opened]` (day 1) contains a visible `.gift`; clicking today's closed door (day 2) swings it open (`data-state` becomes `opened`, `.gift` visible), a `.gift-flight` element travels to the viewport center, star particles (`.star-trail`) are emitted, then `#modal` opens with `DECEMBER 2`, the title, the message and `Is every passenger buckled before you move?`; after the modal closes the day 2 door stays open with its gift back in the box; clicking day 1's gift replays the ceremony and shows its message; double-clicking opens once (one modal); ESC closes and returns focus to the door; Tab stays inside the modal; backdrop click and `Safe choice made ✓` close; after reload day 2 is still open; with `localStorage` blocked via an init script day 2 still opens; clicking a future door (day 3) shows `.santa` (an SVG glove with a raised index finger) with the text `Not yet`, `#status` says `Opens December 3`, no modal, the door stays `locked`, and `.santa` is gone within 2.5 s; with reduced motion emulated the modal appears within 300 ms and the `Not yet` text still shows.
+- [ ] **Step 1: Add failing checks** to `tests/e2e.mjs` (`?date=2026-12-02`): every `.door[data-state=opened]` (day 1) contains a visible `.gift`; clicking today's closed door (day 2) swings it open (`data-state` becomes `opened`, `.gift` visible), a `.gift-flight` element travels to the viewport center, star particles (`.star-trail`) are emitted, then `#modal` opens with `DECEMBER 2`, the title, the message and `Is every passenger buckled before you move?`; after the modal closes the day 2 door stays open with its gift back in the box; clicking day 1's gift replays the ceremony and shows its message; double-clicking opens once (one modal); ESC closes and returns focus to the door; Tab stays inside the modal; backdrop click and `Safe choice made ✓` close; after reload day 2 is still open; with `localStorage` blocked via an init script day 2 still opens; clicking a future door (day 3) shows `.santa` (an SVG glove with a raised index finger) with the text `Not yet`, no modal, the door stays `locked`, and `.santa` is gone within 2.5 s.
 - [ ] **Step 2: Run** `node scripts/build.mjs && node tests/e2e.mjs` — expect FAIL.
 - [ ] **Step 3: Implement.** Door swings on a left hinge (`perspective`, `rotateY(-105deg)`, ~600 ms) to reveal the gift box. Gift ceremony: clone the gift into `#stage`, animate it along a looping arc (Web Animations API keyframes with a rotation wobble and a small overshoot) to the screen center (~1100 ms) while emitting small gold star particles every ~40 ms that fade and fall; then the box lid pops off (~500 ms) and the modal reveals the message. Santa's finger: inline SVG of a white-furred red cuff with a white-gloved hand and a raised index finger, positioned over the clicked door, rotating about the wrist ±18° three times (~1.6 s) with a speech bubble `Not yet`; one at a time, removed afterwards. Focus trap on Tab and Shift+Tab; restore focus on close; body scroll lock without layout shift (`scrollbar-gutter: stable`). Persist today's opened state under `hsc-opened-<yyyy-mm-dd>` in try/catch. Refresh the date on `visibilitychange`/`focus` and every 60 s, re-rendering without closing an open modal. Ignore clicks while a ceremony is running.
 - [ ] **Step 4: Run** `node scripts/build.mjs && node tests/e2e.mjs` — expect PASS. Capture a screenshot sequence of the door swing, mid-flight gift with star trail, the opened lid and Santa's finger at 1440 and 375 px, and review them visually; fix clipping, overlap or jank.
 - [ ] **Step 5: Commit** `git add -A && git commit -m "feat: gift ceremony, door swing, modal, Santa not-yet"`
 
-### Task 4: Accessibility pass, polish and README
+### Task 4: Polish and README
 
 **Files:**
 - Modify: `src/styles.css`, `src/app.js`, `tests/e2e.mjs`
 - Create: `README.md`
 
-- [ ] **Step 1: Add failing checks**: all `.door` buttons are keyboard-reachable with a visible focus ring (computed `outline-style` not `none`); Enter and Space open an available door; touch targets at 375 px at least 44×44; reduced-motion emulation shows no `.snowflake` animation; text contrast of door numerals, secondary text and the progress label is at least 4.5:1 (compute from computed colors against the background, or run `axe-core` if installable from npm); `?date=2026-11-20` shows 0 of 25 and every door `locked`; `?date=2026-12-28` shows 25 of 25 all `opened`.
+- [ ] **Step 1: Add failing checks**: Enter and Space open an available door; no external network requests and no console errors on load; `?date=2026-11-20` shows 0 of 25 and every door `locked`; `?date=2026-12-28` shows 25 of 25 all `opened`.
 - [ ] **Step 2: Run** — expect FAIL where unmet. **Step 3:** fix until PASS, then do a visual critique at 375, 768, 1024, 1440 px and remove one decoration that doesn't earn its place.
 - [ ] **Step 4: README** covers local preview (`node scripts/build.mjs`, open `dist/index.html`), tests (`node --test tests/ && node tests/e2e.mjs`), the `?date=` preview parameter, and hosting `dist/index.html` on any static host (GitHub Pages, Netlify drop, SharePoint is not suitable), and the known limits (client clock, source visible).
-- [ ] **Step 5: Run** the full test suite and build; expect PASS. **Commit** `git add -A && git commit -m "feat: accessibility, polish, README"`
+- [ ] **Step 5: Run** the full test suite and build; expect PASS. **Commit** `git add -A && git commit -m "feat: polish, README"`
 
 ### Task 5: Publish
 

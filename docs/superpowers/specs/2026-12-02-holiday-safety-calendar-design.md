@@ -10,7 +10,7 @@ The PRD's shared-state requirement needs a backend and a hosting account. The ow
 - Looks like a real advent calendar: 25 numbered doors, all bright and festive.
 - Opening a door plays a 3D door-swing animation, then reveals the message.
 - All 25 messages, icons and team questions exactly as in the PRD (section 9).
-- Responsive (5 columns on desktop, 2 on phones), no horizontal scroll, WCAG 2.1 AA, reduced-motion support.
+- Responsive (5 columns on desktop, 2 on phones), no horizontal scroll.
 - One self-contained `dist/index.html`, hostable anywhere static (Claude Artifact, GitHub Pages, any host).
 
 ## Non-goals
@@ -24,8 +24,7 @@ A dashboard, a plain list of buttons, a generic calendar, dimmed/greyed-out futu
 - Every door hides a gift box. Door states: `opened` (door swung open, the gift box sits inside, always visible) and `closed`.
 - **Past days (day < today):** door is open with the gift box visible inside. Clicking the gift replays the gift ceremony below so people can reread past messages.
 - **Today's day:** closed door with an "open me" glow. Clicking it swings the door open; the gift box flies out in a whimsical arc, trailing stars, to the middle of the screen, then its lid opens to reveal the safety message (modal). Afterwards the door stays open with the gift back inside the box. The visitor's opened state is remembered in their own browser (`localStorage`, non-authoritative, try/catch) so reloading keeps it open.
-- **Future days:** closed doors, fully bright and numbered. Clicking or pressing one shows an animation in front of the door: Santa's glove with a raised index finger wagging side to side, with the words "Not yet" (and "Opens December N" announced to assistive tech). The door does not open.
-- Under reduced motion, the flight and the wagging become short fades; the finger and "Not yet" still show.
+- **Future days:** closed doors, fully bright and numbered. Clicking or pressing one shows an animation in front of the door: Santa's glove with a raised index finger wagging side to side, with the words "Not yet". The door does not open.
 - Before December: all doors closed, none openable. After December 25: all opened.
 - Progress bar: "N of 25 days unlocked" plus the percentage. Footer: "❄ Everyone and everything is always safe. ❄".
 - Modal: icon, "DECEMBER N", title, message, team question, "Safe choice made ✓" button (closes), visible close control, focus trap, ESC, backdrop click closes.
@@ -40,4 +39,4 @@ A dashboard, a plain list of buttons, a generic calendar, dimmed/greyed-out futu
 Deep night-sky winter scene (navy to pine gradient), gentle CSS snowfall, small gold sparkles, a few tree accents. Doors are rotating red/green/blue panels with a gold numeral and a brass knob. Each swings on a left hinge (`rotateY`) to reveal the gold interior with the icon behind it. One orchestrated memorable moment: the door swing plus a glow, then the modal. Typography is a warm serif display for the numerals and title, with a readable sans for body (self-hosting is not needed; use system serif/sans stacks so the file stays self-contained). Palette follows the PRD's hexes.
 
 ## Left to the builder
-Exact easing and timings, snowflake count (about 40, reduced to 0 under reduced-motion), sparkle placement, knob and hinge detail.
+Exact easing and timings, snowflake count (about 40), sparkle placement, knob and hinge detail.
