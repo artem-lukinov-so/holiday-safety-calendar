@@ -1,0 +1,489 @@
+<title>Holiday Safety Calendar</title>
+<style>
+:root{
+  --night-0:#020617; --night-1:#071B33; --night-2:#0F172A; --pine:#064E3B;
+  --red-1:#991B1B; --red-2:#7F1D1D; --green-1:#047857; --green-2:#065F46; --blue-1:#1D4ED8; --blue-2:#1E3A8A;
+  --gold-1:#FDE68A; --gold-2:#F59E0B; --mint:#6EE7B7; --ice:#DBEAFE;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+
+html{
+  background:
+    radial-gradient(ellipse 80% 40% at 50% -6%, #17407a 0%, transparent 70%),
+    linear-gradient(180deg,var(--night-0) 0%,var(--night-1) 42%,var(--night-2) 72%,var(--pine) 100%);
+  background-color:#064E3B;
+}
+body{margin:0; min-height:100vh; color:#fff; font-family:var(--body); line-height:1.5; overflow-x:hidden}
+.page{position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:clamp(28px,5vw,64px) clamp(14px,3vw,32px) 40px}
+
+/* hero */
+.hero{position:relative; text-align:center; padding-bottom:6px}
+.hero-icons{margin:0 0 6px; font-size:clamp(1.6rem,3.4vw,2.2rem); display:flex; justify-content:center; gap:18px}
+.hero-icons .sp{animation:twinkle 2.6s ease-in-out infinite}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(2.1rem,6.4vw,4.6rem); line-height:1.04; margin:0; letter-spacing:-.01em; text-shadow:0 4px 30px rgba(253,230,138,.22)}
+.hero-sub{font-family:var(--display); font-style:italic; font-size:clamp(1.15rem,2.6vw,1.7rem); margin:.35em 0 0; color:var(--gold-1)}
+.hero-copy{max-width:54ch; margin:1em auto 0; color:var(--ice); font-size:clamp(1rem,1.7vw,1.15rem)}
+.sparkle{position:absolute; color:var(--gold-1); pointer-events:none; animation:twinkle 3s ease-in-out infinite}
+.s1{left:8%; top:18%; font-size:22px} .s2{right:9%; top:10%; font-size:28px; animation-delay:.7s}
+.s3{left:17%; top:62%; font-size:18px; animation-delay:1.4s} .s4{right:16%; top:58%; font-size:20px; animation-delay:2s}
+.s5{left:50%; top:-6px; font-size:16px; animation-delay:.3s}
+@keyframes twinkle{0%,100%{opacity:.25; transform:scale(.8) rotate(0)}50%{opacity:1; transform:scale(1.15) rotate(20deg)}}
+
+/* progress */
+.progress{max-width:720px; margin:clamp(22px,3vw,34px) auto 0; padding:14px 20px 16px; border-radius:18px;
+  background:rgba(15,23,42,.62); border:1px solid rgba(253,230,138,.26); backdrop-filter:blur(6px);}
+.progress-row{display:flex; justify-content:space-between; align-items:baseline; font-weight:600; color:var(--ice); margin-bottom:10px}
+#progress-pct{font-family:var(--display); font-size:1.25rem; color:var(--gold-1)}
+.track{height:12px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden}
+.fill{height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--gold-2),var(--gold-1)); transition:width 1s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 14px rgba(253,230,138,.6)}
+
+.loading{text-align:center; margin:48px 0; color:var(--ice); font-size:1.1rem}
+
+/* board + doors */
+.board{margin:clamp(22px,3vw,34px) 0 0; padding:clamp(12px,2.4vw,28px); border-radius:28px;
+  background:linear-gradient(180deg,rgba(7,27,51,.78),rgba(6,78,59,.5)); border:1px solid rgba(253,230,138,.22);
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)}
+.board[hidden]{display:none}
+.grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(10px,1.8vw,20px)}
+@media (max-width:699px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:519px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.door{
+  --c1:var(--red-1); --c2:var(--red-2);
+  position:relative; display:block; width:100%; aspect-ratio:4/5; padding:0; border:0; background:none; color:inherit; font:inherit;
+  cursor:pointer; perspective:1300px; container-type:inline-size; border-radius:14px; -webkit-tap-highlight-color:transparent;
+}
+.door[data-hue="green"]{--c1:var(--green-1); --c2:var(--green-2)}
+.door[data-hue="blue"]{--c1:var(--blue-1); --c2:var(--blue-2)}
+.door:focus-visible{outline:3px solid var(--mint); outline-offset:4px}
+
+.recess{position:absolute; inset:0; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5cqw; padding:0 10cqw 8cqw;
+  background:radial-gradient(circle at 50% 62%,#FFF3C4 0%,var(--gold-1) 22%,var(--gold-2) 62%,#8a4f06 100%);
+  box-shadow:inset 0 7px 16px rgba(0,0,0,.5), inset 0 0 0 3px rgba(0,0,0,.22)}
+.gift-title{font-family:var(--display); font-weight:700; color:#3a2508; text-align:center; font-size:8.6cqw; line-height:1.15; min-height:2.3em;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+
+.panel{position:absolute; inset:0; border-radius:12px; transform-origin:left center; transition:transform .65s cubic-bezier(.3,.75,.2,1), box-shadow .3s;
+  background:linear-gradient(155deg,var(--c1),var(--c2)); box-shadow:0 8px 18px rgba(0,0,0,.4), inset 0 0 0 2px rgba(253,230,138,.5), inset 0 -10px 20px rgba(0,0,0,.25), inset 0 8px 14px rgba(255,255,255,.1)}
+.panel::before{content:""; position:absolute; inset:9%; border-radius:8px; border:1.5px solid rgba(253,230,138,.42); box-shadow:inset 0 2px 8px rgba(0,0,0,.28)}
+.num{position:absolute; left:0; right:0; top:50%; transform:translateY(-54%); text-align:center; font-family:var(--display); font-weight:700; font-size:38cqw; line-height:1;
+  color:var(--gold-1); text-shadow:0 2px 0 rgba(0,0,0,.4), 0 0 20px rgba(253,230,138,.35)}
+.knob{position:absolute; right:13cqw; top:50%; width:5.5cqw; height:15cqw; transform:translateY(-50%); border-radius:99px; background:linear-gradient(90deg,#92560a,#FFF6CC 45%,var(--gold-2)); box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.hint{display:none; position:absolute; left:50%; bottom:12cqw; transform:translateX(-50%); white-space:nowrap; padding:1.4cqw 5cqw; border-radius:99px; font-weight:700; font-size:8cqw;
+  color:#3a2508; background:linear-gradient(180deg,var(--gold-1),var(--gold-2))}
+.door[data-state="available"] .hint{display:block}
+.door[data-state="available"] .panel{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 8px 18px rgba(0,0,0,.4), inset 0 0 0 2px rgba(253,230,138,.5), 0 0 0 0 rgba(253,230,138,0)}50%{box-shadow:0 8px 18px rgba(0,0,0,.4), inset 0 0 0 2px rgba(253,230,138,.9), 0 0 28px 6px rgba(253,230,138,.55)}}
+
+.door:not([data-state="opened"]):hover .panel{transform:rotateY(-16deg)}
+.door[data-state="opened"] .panel{transform:rotateY(-87deg); animation:none}
+.door.rattle .panel{animation:rattle .5s ease}
+@keyframes rattle{0%,100%{transform:rotateY(0)}20%{transform:rotateY(-7deg)}40%{transform:rotateY(2deg)}60%{transform:rotateY(-5deg)}80%{transform:rotateY(1deg)}}
+
+/* gift box */
+.gift{position:relative; width:64%; aspect-ratio:1; container-type:inline-size; filter:drop-shadow(0 6px 5px rgba(60,30,0,.45)); transition:transform .25s}
+.door[data-state="opened"]:hover .gift{transform:translateY(-4px) scale(1.04)}
+.gift .box{position:absolute; left:7%; right:7%; bottom:0; height:62%; border-radius:7cqw; background:linear-gradient(135deg,var(--c1),var(--c2)); overflow:hidden; box-shadow:inset 0 -6cqw 0 rgba(0,0,0,.18)}
+.gift .lid{position:absolute; left:0; right:0; bottom:56%; height:24%; border-radius:6cqw; background:linear-gradient(135deg,var(--c1),var(--c2)); box-shadow:inset 0 -4cqw 0 rgba(0,0,0,.2)}
+.gift .rib{position:absolute; left:42%; width:16%; top:0; bottom:0; background:linear-gradient(90deg,var(--gold-2),var(--gold-1),var(--gold-2))}
+.gift .bow{position:absolute; left:50%; bottom:92%; width:0; height:0}
+.gift .bow::before,.gift .bow::after{content:""; position:absolute; bottom:0; width:26cqw; height:19cqw; border:5cqw solid var(--gold-1); border-radius:50% 50% 50% 8%; background:transparent}
+.gift .bow::before{right:-1cqw; transform:rotate(-18deg)}
+.gift .bow::after{left:-1cqw; transform:scaleX(-1) rotate(-18deg)}
+.gift .tag{position:absolute; left:50%; bottom:9%; transform:translateX(-50%); width:36%; aspect-ratio:1; border-radius:50%; background:#FFFBEB; display:grid; place-items:center; font-size:21cqw; line-height:1; box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.gift .tag:empty{display:none}
+
+/* flight + stars + santa */
+#stage{position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden}
+.gift-flight{z-index:2; transform-origin:center; will-change:transform}
+.star-trail{position:fixed; line-height:1; pointer-events:none; text-shadow:0 0 8px rgba(253,230,138,.9); will-change:transform,opacity}
+.santa{position:fixed; width:96px; z-index:3; animation:santa-in .25s cubic-bezier(.2,1.4,.4,1)}
+.santa svg{display:block; width:96px; height:auto; transform-origin:50% 92%; animation:wag .42s ease-in-out 4 alternate; filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.bubble{position:absolute; left:50%; bottom:100%; transform:translateX(-30%); margin-bottom:6px; white-space:nowrap; padding:6px 14px; border-radius:14px; background:#fff; color:var(--red-1); font-family:var(--display); font-weight:700; font-size:1.1rem; box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.bubble::after{content:""; position:absolute; left:30%; top:100%; border:7px solid transparent; border-top-color:#fff}
+@keyframes santa-in{from{opacity:0; transform:translateY(14px) scale(.8)}to{opacity:1; transform:none}}
+@keyframes wag{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+
+/* modal */
+.modal{position:fixed; inset:0; z-index:70; display:grid; place-items:center; padding:16px; background:rgba(2,6,23,.74); backdrop-filter:blur(5px); animation:fade .25s ease}
+.modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{position:relative; width:100%; max-width:540px; max-height:calc(100dvh - 32px); overflow:auto; text-align:center; color:#3a2508;
+  padding:clamp(26px,5vw,40px) clamp(20px,5vw,40px) clamp(22px,4vw,32px); border-radius:26px;
+  background:linear-gradient(180deg,#FFFBEB 0%,var(--gold-1) 100%); box-shadow:0 30px 90px rgba(0,0,0,.6), inset 0 0 0 3px rgba(245,158,11,.5)}
+.modal-card.enter{animation:pop .55s cubic-bezier(.2,1.25,.3,1)}
+@keyframes pop{from{opacity:0; transform:scale(.35) rotate(-4deg)}to{opacity:1; transform:none}}
+.close{position:absolute; top:12px; right:12px; width:44px; height:44px; border-radius:50%; border:0; cursor:pointer; font-size:28px; line-height:1; color:#3a2508; background:rgba(58,37,8,.1)}
+.close:hover{background:rgba(58,37,8,.2)}
+.m-icon{width:84px; height:84px; margin:0 auto 10px; display:grid; place-items:center; font-size:46px; border-radius:50%; background:#fff; box-shadow:0 6px 16px rgba(120,70,0,.3), inset 0 0 0 3px var(--gold-2)}
+.m-date{margin:0; font-weight:700; letter-spacing:.14em; font-size:.85rem; color:#92560a}
+h2{font-family:var(--display); font-size:clamp(1.6rem,4.5vw,2.1rem); line-height:1.15; margin:.25em 0 .5em}
+.m-msg{margin:0 auto; font-size:clamp(1.02rem,2.4vw,1.15rem); line-height:1.6; max-width:44ch}
+.m-q{margin:22px 0 22px; padding:16px 18px; border-radius:16px; background:var(--night-2); color:#fff; box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.m-q-label{margin:0 0 4px; font-weight:700; color:var(--gold-1); font-size:.9rem}
+.m-q-text{margin:0; font-family:var(--display); font-size:1.2rem; line-height:1.35}
+.done{border:0; cursor:pointer; padding:14px 28px; min-height:48px; border-radius:99px; font:inherit; font-weight:700; font-size:1.05rem; color:#fff; background:linear-gradient(180deg,var(--green-1),var(--green-2)); box-shadow:0 8px 18px rgba(6,95,70,.45)}
+.done:hover{filter:brightness(1.1)}
+.close:focus-visible,.done:focus-visible{outline:3px solid var(--blue-1); outline-offset:3px}
+
+.foot{margin:34px 0 0; text-align:center; color:var(--ice); font-family:var(--display); font-style:italic; font-size:1.1rem}
+
+/* snow */
+#snow{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden}
+.snowflake{position:absolute; top:-12px; border-radius:50%; background:#fff; opacity:.8; filter:blur(.4px); animation:fall linear infinite}
+@keyframes fall{from{transform:translate3d(0,-5vh,0)}to{transform:translate3d(var(--drift,0),108vh,0)}}
+.drift{position:fixed; left:0; right:0; bottom:0; height:22vh; z-index:0; pointer-events:none; background:radial-gradient(ellipse 70% 100% at 50% 100%,rgba(219,234,254,.2),transparent 70%)}
+
+</style>
+
+<div id="snow"></div>
+<div class="drift"></div>
+
+<main class="page">
+  <header class="hero">
+    <p class="hero-icons"><span>🎄</span><span class="sp">✨</span><span>🛡️</span></p>
+    <h1>25 Days of Safer Holidays</h1>
+    <p class="hero-sub">Holiday Safety Calendar</p>
+    <p class="hero-copy">Open one door each day in December. Share the message, answer the team question, and help everyone go home safe.</p>
+    <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span><span class="sparkle s4">✦</span><span class="sparkle s5">✧</span>
+  </header>
+
+  <section id="progress" class="progress">
+    <div class="progress-row"><span id="progress-text"></span><span id="progress-pct"></span></div>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="25" id="progress-bar"><div class="fill" id="progress-fill"></div></div>
+  </section>
+
+  <div id="loading" class="loading">❄ Preparing today's holiday safety calendar...</div>
+  <section id="board" class="board" hidden>
+    <div id="calendar" class="grid"></div>
+  </section>
+  <noscript><p class="loading">This calendar needs JavaScript to open the doors.</p></noscript>
+
+  <footer class="foot">❄ Everyone and everything is always safe. ❄</footer>
+</main>
+
+<div id="stage"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <div class="m-icon" id="m-icon"></div>
+    <p class="m-date" id="m-date"></p>
+    <h2 id="m-title"></h2>
+    <p class="m-msg" id="m-msg"></p>
+    <div class="m-q"><p class="m-q-label">⭐ Team question</p><p class="m-q-text" id="m-q"></p></div>
+    <button class="done" type="button">Safe choice made ✓</button>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+  { day: 1, title: 'Pause Before You Click', icon: '🔐', message: 'Urgency is a reason to pause. Verify unusual requests for information, access, money, or credentials through a trusted channel.', question: 'What clue would make you take a second look?' },
+  { day: 2, title: 'Buckle Up, Every Trip', icon: '🚗', message: 'Seat belts and working protective systems are essential controls. Check them before driving, even for a short holiday errand.', question: 'Is every passenger buckled before you move?' },
+  { day: 3, title: 'Phones Down, Eyes Up', icon: '📵', message: 'If you need to use your phone, leave the road and park in a safe location first.', question: 'Where can you safely stop before responding?' },
+  { day: 4, title: 'Plan a Safe Ride', icon: '🚕', message: 'Alcohol, drugs, medications, fatigue, and stress can impair judgment. Choose a designated driver or rideshare before the celebration begins.', question: 'What is your safe ride plan?' },
+  { day: 5, title: 'Check In With Someone', icon: '❤️', message: 'The holidays feel different for everyone. Reach out to a teammate, friend, or family member and help them feel seen, valued, and heard.', question: 'Who can you check in with today?' },
+  { day: 6, title: 'Rest Is a Safety Control', icon: '😴', message: 'Busy schedules and fatigue can affect reaction time and decisions. Protect time to rest, recharge, and reset expectations.', question: 'What can you simplify this week?' },
+  { day: 7, title: 'Clear the Walkway', icon: '📦', message: 'Keep exits, stairs, and walkways clear of cords, boxes, packages, and decorations at home and at work.', question: 'What trip hazard can you remove now?' },
+  { day: 8, title: 'Use the Right Ladder', icon: '🪜', message: 'Use a stable ladder or step stool for decorating. Never substitute a chair, desk, or other furniture.', question: 'Is your ladder stable and correctly positioned?' },
+  { day: 9, title: 'Inspect the Lights', icon: '💡', message: 'Check decorative lights, plugs, and cords for fraying, exposed wires, or damage before use. Replace damaged items.', question: 'Did you inspect every strand before plugging it in?' },
+  { day: 10, title: 'Give Heat Some Space', icon: '🕯️', message: 'Keep candles, heaters, fireplaces, and other heat sources away from decorations and anything that can burn.', question: 'Is there a clear safety zone around every heat source?' },
+  { day: 11, title: 'Stay With the Cooking', icon: '🍳', message: 'Never leave active cooking unattended. Keep handles turned in and flammable items away from the stove.', question: 'Who is watching the kitchen?' },
+  { day: 12, title: 'Keep Food Safe', icon: '🍽️', message: 'Wash hands and food-preparation surfaces, separate raw foods, and cook and store food at safe temperatures.', question: 'Are raw and ready-to-eat foods separated?' },
+  { day: 13, title: 'Check Conditions First', icon: '🌨️', message: 'Before holiday travel, check weather and road conditions, plan your route, and allow extra time.', question: 'Can you delay the trip if conditions become unsafe?' },
+  { day: 14, title: 'Pressure Can Hide', icon: '⚙️', message: 'Stored pressure may look harmless until it is released. Identify pressurized systems and confirm essential controls before starting work.', question: 'Where could stored energy be present?' },
+  { day: 15, title: 'Know Your Exits', icon: '🚪', message: 'At home, work, or a gathering, identify two exit routes and keep them unobstructed.', question: 'Where is your nearest exit and backup route?' },
+  { day: 16, title: 'Drop, Cover, Hold On', icon: '🏠', message: 'During an earthquake: drop to your hands and knees, cover your head and neck, and hold on until shaking stops.', question: 'What sturdy cover is closest to you?' },
+  { day: 17, title: 'Be Ready to Share Your Location', icon: '🩹', message: 'In a medical emergency, call 911 and clearly share your location. Know where first-aid supplies and the nearest AED are located.', question: 'Could you direct responders to your exact location?' },
+  { day: 18, title: 'Speak Up When Unsure', icon: '💬', message: 'Psychological safety means making room for questions and concerns. Stop and ask when something feels unclear or unsafe.', question: 'What question needs to be asked today?' },
+  { day: 19, title: 'Learn, Don’t Blame', icon: '🧠', message: 'Human error is normal and blame fixes nothing. Respond with curiosity, identify controls, and learn from what happened.', question: 'What can the team learn without assigning blame?' },
+  { day: 20, title: 'Watch for Changing Surroundings', icon: '👀', message: 'Holiday deliveries, visitors, and increased activity can introduce new hazards. Pause and scan your surroundings.', question: 'What changed in your workspace today?' },
+  { day: 21, title: 'Protect Packages and Information', icon: '📬', message: 'Be cautious with unexpected delivery notices, QR codes, and links. Verify the sender and destination before acting.', question: 'Were you expecting that message or package?' },
+  { day: 22, title: 'Make Movement a Habit', icon: '🙆', message: 'Take a brief movement break during long work or travel periods. Stretch, change position, and reset your posture.', question: 'Can you move for 30 seconds right now?' },
+  { day: 23, title: 'Look Out for One Another', icon: '🤝', message: 'Safety is a team commitment. Notice hazards, offer help, and respectfully intervene before someone gets hurt.', question: 'How can you make someone else safer today?' },
+  { day: 24, title: 'Slow Down and Be Present', icon: '⏳', message: 'Rushing increases risk. Give yourself time, focus on one task at a time, and choose the safer path.', question: 'Where can you remove hurry from today?' },
+  { day: 25, title: 'Everyone Goes Home Safe', icon: '🎁', message: 'The best holiday gift is having everyone return home safely. Celebrate the choices and controls that protected your team this month.', question: 'What safety habit will you carry into the new year?' },
+];
+
+const TZ = 'America/Los_Angeles';
+
+function pacificParts(now) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'numeric', day: 'numeric' }).formatToParts(now);
+  const get = (t) => Number(parts.find((p) => p.type === t).value);
+  return { month: get('month'), day: get('day') };
+}
+
+function parseOverride(search) {
+  const m = /[?&]date=(\d{4})-(\d{2})-(\d{2})(?:&|$)/.exec(search || '');
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return { month: mo, day: d };
+}
+
+function getToday(now = new Date(), search = '') {
+  return parseOverride(search) || pacificParts(now);
+}
+
+function unlockedCount(today) {
+  if (today.month < 12) return 0;
+  if (today.month > 12) return 25;
+  return Math.min(today.day, 25);
+}
+
+function doorState(day, today, openedToday) {
+  const unlocked = unlockedCount(today);
+  const afterAdvent = today.month > 12 || (today.month === 12 && today.day > 25);
+  if (afterAdvent || day < unlocked) return 'opened';
+  if (day === unlocked) return openedToday ? 'opened' : 'available';
+  return 'locked';
+}
+
+
+
+
+const $ = (s, r = document) => r.querySelector(s);
+const params = location.search;
+const isPreview = /[?&]date=/.test(params);
+const HUES = ['red', 'green', 'blue'];
+const MONTH = 'December';
+const rand = (a, b) => a + Math.random() * (b - a);
+
+let today = getToday(new Date(), params);
+let busy = false;
+let closing = false;
+let lastFocus = null;
+let openedToday = loadOpened();
+
+const calendar = $('#calendar');
+const stage = $('#stage');
+const modal = $('#modal');
+const card = $('.modal-card');
+
+function storageKey() {
+  return `hsc-opened-${new Date().getFullYear()}-${today.month}-${today.day}${isPreview ? '-preview' : ''}`;
+}
+function loadOpened() {
+  try { return localStorage.getItem(storageKey()) === '1'; } catch { return false; }
+}
+function saveOpened() {
+  try { localStorage.setItem(storageKey(), '1'); } catch { /* non-authoritative */ }
+}
+
+function buildDoor(c) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'door';
+  b.dataset.day = c.day;
+  b.dataset.hue = HUES[(c.day - 1) % 3];
+  b.innerHTML =
+    '<span class="recess"><span class="gift"><span class="box"><span class="rib"></span></span>' +
+    '<span class="tag"></span><span class="lid"><span class="rib"></span><span class="bow"></span></span></span>' +
+    '<span class="gift-title"></span></span>' +
+    `<span class="panel"><span class="num">${c.day}</span><span class="knob"></span><span class="hint">Open me</span></span>`;
+  return b;
+}
+
+function update() {
+  const unlocked = unlockedCount(today);
+  for (const c of CARDS) {
+    const b = calendar.children[c.day - 1];
+    const st = doorState(c.day, today, openedToday);
+    b.dataset.state = st;
+    const open = st === 'opened';
+    $('.tag', b).textContent = open ? c.icon : '';
+    $('.gift-title', b).textContent = open ? c.title : '';
+    b.setAttribute('aria-label',
+      st === 'locked' ? `December ${c.day}, door closed` :
+      st === 'available' ? `December ${c.day}, door closed, open it` :
+      `December ${c.day}, gift inside: ${c.title}`);
+  }
+  $('#progress-text').textContent = `${unlocked} of 25 days unlocked`;
+  $('#progress-pct').textContent = `${Math.round((unlocked / 25) * 100)}%`;
+  $('#progress-fill').style.width = `${(unlocked / 25) * 100}%`;
+  $('#progress-bar').setAttribute('aria-valuenow', String(unlocked));
+}
+
+/* ---------- gift ceremony ---------- */
+function emitStar(x, y, spread = 14, dist = null) {
+  const s = document.createElement('span');
+  s.className = 'star-trail';
+  s.textContent = Math.random() > 0.5 ? '★' : '✦';
+  s.style.left = `${x + rand(-spread, spread)}px`;
+  s.style.top = `${y + rand(-spread, spread)}px`;
+  s.style.fontSize = `${rand(10, 24)}px`;
+  s.style.color = ['#FDE68A', '#F59E0B', '#FFFFFF', '#6EE7B7'][Math.floor(rand(0, 4))];
+  stage.appendChild(s);
+  const end = dist
+    ? `translate(${dist.x}px, ${dist.y}px) scale(.2) rotate(${rand(-200, 200)}deg)`
+    : `translate(${rand(-30, 30)}px, ${rand(24, 80)}px) scale(.2) rotate(${rand(-200, 200)}deg)`;
+  s.animate([{ opacity: 1, transform: 'translate(0,0) scale(1) rotate(0)' }, { opacity: 0, transform: end }],
+    { duration: rand(650, 1000), easing: 'ease-out' }).finished.then(() => s.remove(), () => s.remove());
+}
+
+async function ceremony(b, day) {
+  busy = true;
+  lastFocus = b;
+  const gift = $('.gift', b);
+  const r = gift.getBoundingClientRect();
+  const clone = gift.cloneNode(true);
+  clone.classList.add('gift-flight');
+  const cs = getComputedStyle(b);
+  clone.style.setProperty('--c1', cs.getPropertyValue('--c1'));
+  clone.style.setProperty('--c2', cs.getPropertyValue('--c2'));
+  Object.assign(clone.style, { position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, margin: '0', transition: 'none' });
+  stage.appendChild(clone);
+  gift.style.visibility = 'hidden';
+
+  const dx = innerWidth / 2 - (r.left + r.width / 2);
+  const dy = innerHeight / 2 - (r.top + r.height / 2);
+  const sc = Math.max(1.4, Math.min(2.6, (Math.min(innerWidth, innerHeight) * 0.36) / r.width));
+  const side = dx >= 0 ? -1 : 1;
+  const flight = clone.animate([
+    { transform: 'translate(0,0) scale(1) rotate(0deg)', offset: 0 },
+    { transform: `translate(${dx * 0.18 + side * 70}px, ${dy * 0.1 - 110}px) scale(${1 + (sc - 1) * 0.3}) rotate(${side * -18}deg)`, offset: 0.28 },
+    { transform: `translate(${dx * 0.62 - side * 60}px, ${dy * 0.55 - 60}px) scale(${1 + (sc - 1) * 0.7}) rotate(${side * 16}deg)`, offset: 0.62 },
+    { transform: `translate(${dx * 1.04}px, ${dy * 1.04}px) scale(${sc * 1.05}) rotate(-5deg)`, offset: 0.88 },
+    { transform: `translate(${dx}px, ${dy}px) scale(${sc}) rotate(0deg)`, offset: 1 },
+  ], { duration: 1400, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' });
+  const trail = setInterval(() => {
+    const cr = clone.getBoundingClientRect();
+    emitStar(cr.left + cr.width / 2, cr.top + cr.height / 2, cr.width * 0.25);
+  }, 36);
+  await flight.finished;
+  clearInterval(trail);
+
+  const cr = clone.getBoundingClientRect();
+  const cx = cr.left + cr.width / 2, cy = cr.top + cr.height * 0.35;
+  for (let i = 0; i < 22; i++) {
+    const a = (i / 22) * Math.PI * 2, d = rand(70, 170);
+    emitStar(cx, cy, 4, { x: Math.cos(a) * d, y: Math.sin(a) * d });
+  }
+  await $('.lid', clone).animate([
+    { transform: 'translateY(0) rotate(0)', opacity: 1 },
+    { transform: 'translateY(-90%) rotate(-24deg)', opacity: 1, offset: 0.6 },
+    { transform: 'translateY(-170%) rotate(-40deg)', opacity: 0 },
+  ], { duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }).finished;
+
+  showModal(day);
+  clone.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 200, fill: 'forwards' }).finished
+    .then(() => { clone.remove(); gift.style.visibility = ''; });
+}
+
+function openToday(b, day) {
+  busy = true;
+  openedToday = true;
+  saveOpened();
+  update();                                  // door swings open via CSS transition
+  setTimeout(() => ceremony(b, day), 700);
+}
+
+function showNotYet(b, day) {
+  if ($('.santa')) return;
+  b.classList.add('rattle');
+  setTimeout(() => b.classList.remove('rattle'), 520);
+  const r = b.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = 'santa';
+  el.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - 48), innerWidth - 104)}px`;
+  el.style.top = `${Math.max(56, r.top + r.height * 0.22)}px`;
+  el.innerHTML =
+    '<span class="bubble">Not yet</span>' +
+    '<svg viewBox="0 0 100 150" aria-hidden="true">' +
+    '<rect x="27" y="108" width="46" height="42" rx="7" fill="#B91C1C"/>' +
+    '<rect x="20" y="94" width="60" height="20" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>' +
+    '<rect x="29" y="56" width="42" height="44" rx="15" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
+    '<rect x="29" y="52" width="13" height="24" rx="6.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
+    '<rect x="58" y="54" width="13" height="24" rx="6.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
+    '<ellipse cx="25" cy="76" rx="8" ry="13" transform="rotate(-18 25 76)" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
+    '<rect x="43" y="8" width="15" height="64" rx="7.5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>' +
+    '<path d="M46 20 q4.5 -3 9 0" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>' +
+    '</svg>';
+  stage.appendChild(el);
+  setTimeout(() => el.remove(), 2100);
+}
+
+/* ---------- modal ---------- */
+function showModal(day) {
+  const c = CARDS[day - 1];
+  $('#m-icon').textContent = c.icon;
+  $('#m-date').textContent = `${MONTH.toUpperCase()} ${c.day}`;
+  $('#m-title').textContent = c.title;
+  $('#m-msg').textContent = c.message;
+  $('#m-q').textContent = c.question;
+  modal.hidden = false;
+  card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
+  $('.close', modal).focus();
+  busy = false;
+}
+
+function closeModal() {
+  if (modal.hidden || closing) return;
+  closing = true;
+  modal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).finished.then(() => {
+    modal.hidden = true;
+    closing = false;
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  });
+}
+
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+$('.close', modal).addEventListener('click', closeModal);
+$('.done', modal).addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+  if (modal.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+  if (e.key === 'Tab') {
+    const f = [...card.querySelectorAll('button')];
+    const first = f[0], last = f[f.length - 1];
+    if (!card.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ---------- wiring ---------- */
+calendar.addEventListener('click', (e) => {
+  const b = e.target.closest('.door');
+  if (!b || busy || !modal.hidden) return;
+  const day = Number(b.dataset.day);
+  const st = b.dataset.state;
+  if (st === 'locked') showNotYet(b, day);
+  else if (st === 'available') openToday(b, day);
+  else ceremony(b, day);
+});
+
+function tick() {
+  const t = getToday(new Date(), params);
+  if (t.month !== today.month || t.day !== today.day) {
+    today = t;
+    openedToday = loadOpened();
+    update();
+  }
+}
+
+function buildSnow() {
+  const snow = $('#snow');
+  for (let i = 0; i < 42; i++) {
+    const f = document.createElement('span');
+    f.className = 'snowflake';
+    const s = rand(2.5, 6.5);
+    f.style.cssText = `left:${rand(0, 100)}%;width:${s}px;height:${s}px;opacity:${rand(0.4, 0.9)};` +
+      `animation-duration:${rand(9, 20)}s;animation-delay:${-rand(0, 20)}s;--drift:${rand(-60, 60)}px`;
+    snow.appendChild(f);
+  }
+}
+
+for (const c of CARDS) calendar.appendChild(buildDoor(c));
+update();
+buildSnow();
+$('#loading').remove();
+$('#board').hidden = false;
+setInterval(tick, 60000);
+addEventListener('focus', tick);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+</script>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holiday Safety Calendar</title>
+<meta name="description" content="25 Days of Safer Holidays: open one door each day in December for a short safety message and a team question.">
+<style>
+/*STYLES*/
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div class="drift"></div>
+
+<main class="page">
+  <header class="hero">
+    <p class="hero-icons"><span>🎄</span><span class="sp">✨</span><span>🛡️</span></p>
+    <h1>25 Days of Safer Holidays</h1>
+    <p class="hero-sub">Holiday Safety Calendar</p>
+    <p class="hero-copy">Open one door each day in December. Share the message, answer the team question, and help everyone go home safe.</p>
+    <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span><span class="sparkle s4">✦</span><span class="sparkle s5">✧</span>
+  </header>
+
+  <section id="progress" class="progress">
+    <div class="progress-row"><span id="progress-text"></span><span id="progress-pct"></span></div>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="25" id="progress-bar"><div class="fill" id="progress-fill"></div></div>
+  </section>
+
+  <div id="loading" class="loading">❄ Preparing today's holiday safety calendar...</div>
+  <section id="board" class="board" hidden>
+    <div id="calendar" class="grid"></div>
+  </section>
+  <noscript><p class="loading">This calendar needs JavaScript to open the doors.</p></noscript>
+
+  <footer class="foot">❄ Everyone and everything is always safe. ❄</footer>
+</main>
+
+<div id="stage"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <div class="m-icon" id="m-icon"></div>
+    <p class="m-date" id="m-date"></p>
+    <h2 id="m-title"></h2>
+    <p class="m-msg" id="m-msg"></p>
+    <div class="m-q"><p class="m-q-label">⭐ Team question</p><p class="m-q-text" id="m-q"></p></div>
+    <button class="done" type="button">Safe choice made ✓</button>
+  </div>
+</div>
+
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

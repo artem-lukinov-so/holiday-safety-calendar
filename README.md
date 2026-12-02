@@ -1,0 +1,29 @@
+# 25 Days of Safer Holidays
+
+A festive advent calendar of 25 workplace and holiday safety messages. Each door hides a gift box; open today's door, watch the gift fly out, and read the safety message and team question inside.
+
+It is one self-contained static page. There is no server, database or login.
+
+## How it behaves
+- Dates use `America/Los_Angeles`. Past days show open doors with the gift inside, and anyone can reopen a gift to reread it.
+- Today's door is closed and glowing. Clicking it opens the door and the gift flies to the middle of the screen and unwraps.
+- Future doors are closed. Clicking one makes Santa wag a finger: "Not yet".
+- Before December every door is closed. After December 25 every door is open.
+- The only thing remembered is whether *you* opened today's door, stored in your own browser.
+
+## Preview any day
+Add `?date=YYYY-MM-DD`, for example `dist/index.html?date=2026-12-18`.
+
+## Develop
+```bash
+npm run build       # writes dist/index.html (CSS and JS inlined)
+npm run test:unit   # date logic and content
+npm run test:e2e    # builds, then drives the page in Chromium (needs Playwright)
+```
+Source lives in `src/`: `data.js` (the 25 messages), `logic.js` (date rules), `app.js` (UI), `styles.css`, `index.html`.
+
+## Host it
+Upload `dist/index.html` to any static host (GitHub Pages, Netlify, Cloudflare Pages, an intranet web server). No configuration is needed. SharePoint document libraries are not suitable because they download HTML instead of showing it.
+
+## Known limits
+The date comes from the visitor's clock, and all messages are in the page source, so someone determined can peek ahead. Nobody sees a shared count of who opened what.
