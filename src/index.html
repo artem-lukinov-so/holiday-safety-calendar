@@ -33,7 +33,13 @@
   </section>
   <noscript><p class="loading">This calendar needs JavaScript to open the doors.</p></noscript>
 
-  <footer class="foot">❄ Everyone and everything is always safe. ❄</footer>
+  <footer class="foot">
+    ❄ Everyone and everything is always safe. <button id="secret-tap" class="flake" type="button" tabindex="-1" aria-hidden="true">❄</button>
+    <div id="admin" class="admin" hidden>
+      <button id="reset-today" type="button">Reset today</button>
+      <button id="reset-all" type="button">Reset all</button>
+    </div>
+  </footer>
 </main>
 
 <div id="stage"></div>

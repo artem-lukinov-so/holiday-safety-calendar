@@ -128,6 +128,11 @@ h2{font-family:var(--display); font-size:clamp(1.6rem,4.5vw,2.1rem); line-height
 .close:focus-visible,.done:focus-visible{outline:3px solid var(--blue-1); outline-offset:3px}
 
 .foot{margin:34px 0 0; text-align:center; color:var(--ice); font-family:var(--display); font-style:italic; font-size:1.1rem}
+.flake{all:unset; cursor:default}
+.admin[hidden]{display:none}
+.admin{margin-top:14px; display:flex; gap:10px; justify-content:center}
+.admin button{font:inherit; font-size:.85rem; font-style:normal; color:var(--ice); background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:6px 14px; cursor:pointer}
+.admin button:hover{background:rgba(255,255,255,.2)}
 
 /* snow */
 #snow{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden}

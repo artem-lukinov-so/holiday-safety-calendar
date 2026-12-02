@@ -14,6 +14,9 @@ It is one self-contained static page. There is no server, database or login.
 ## Preview any day
 Add `?date=YYYY-MM-DD`, for example `dist/index.html?date=2026-12-18`.
 
+## Secret reset buttons
+Tap the small ❄ at the end of the footer line 5 times (within 2 seconds between taps) to reveal **Reset today** (re-closes the date being shown) and **Reset all** (clears every remembered date on this device, after a confirmation). They are hidden, not protected.
+
 ## Develop
 ```bash
 npm run build       # writes dist/index.html (CSS and JS inlined)

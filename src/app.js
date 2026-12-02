@@ -29,6 +29,19 @@ function saveOpened() {
   try { localStorage.setItem(storageKey(), '1'); } catch { /* non-authoritative */ }
 }
 
+function resetToday() {
+  try { localStorage.removeItem(storageKey()); } catch { /* storage blocked */ }
+  openedToday = false;
+  update();
+}
+function resetAll() {
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('hsc-opened-')) localStorage.removeItem(k);
+  } catch { /* storage blocked */ }
+  openedToday = false;
+  update();
+}
+
 function buildDoor(c) {
   const b = document.createElement('button');
   b.type = 'button';
@@ -223,6 +236,18 @@ calendar.addEventListener('click', (e) => {
   if (st === 'locked') showNotYet(b, day);
   else if (st === 'available') openToday(b, day);
   else ceremony(b, day);
+});
+
+let taps = 0;
+let tapTimer;
+$('#secret-tap').addEventListener('click', () => {
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { taps = 0; }, 2000);
+  if (++taps >= 5) $('#admin').hidden = false;
+});
+$('#reset-today').addEventListener('click', resetToday);
+$('#reset-all').addEventListener('click', () => {
+  if (confirm('Reset all opened doors on this device?')) resetAll();
 });
 
 function tick() {

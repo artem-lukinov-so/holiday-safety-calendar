@@ -165,6 +165,56 @@ await t('before December all locked; on Dec 31 all but the last are open', async
   await b.ctx.close();
 });
 
+async function reveal(page) {
+  for (let i = 0; i < 5; i++) await page.locator('#secret-tap').click();
+}
+const openToday = async (page) => {
+  await openModalFlow(page, 2);
+  await page.locator('.done').click();
+  await page.waitForSelector('#modal', { state: 'hidden' });
+};
+
+await t('secret reset buttons are hidden until the footer snowflake is tapped 5 times', async () => {
+  const { ctx, page } = await fresh();
+  assert.equal(await page.locator('#admin').isVisible(), false);
+  for (let i = 0; i < 4; i++) await page.locator('#secret-tap').click();
+  assert.equal(await page.locator('#admin').isVisible(), false);
+  await page.locator('#secret-tap').click();
+  assert.equal(await page.locator('#admin').isVisible(), true);
+  await ctx.close();
+});
+
+await t('reset today re-closes only the current date', async () => {
+  const { ctx, page } = await fresh();
+  await openToday(page);
+  assert.equal(await door(page, 2).getAttribute('data-state'), 'opened');
+  await reveal(page);
+  await page.locator('#reset-today').click();
+  assert.equal(await door(page, 2).getAttribute('data-state'), 'available');
+  assert.equal(await door(page, 1).getAttribute('data-state'), 'opened');
+  await page.reload();
+  await page.waitForSelector('.door');
+  assert.equal(await door(page, 2).getAttribute('data-state'), 'available');
+  await ctx.close();
+});
+
+await t('reset all clears every stored date after confirmation', async () => {
+  const { ctx, page } = await fresh();
+  await openToday(page);
+  await page.evaluate(() => localStorage.setItem('hsc-opened-2026-12-9-preview', '1'));
+  await page.evaluate(() => localStorage.setItem('unrelated', 'keep'));
+  await reveal(page);
+  page.once('dialog', (d) => d.dismiss());
+  await page.locator('#reset-all').click();
+  assert.equal(await door(page, 2).getAttribute('data-state'), 'opened');
+  page.once('dialog', (d) => d.accept());
+  await page.locator('#reset-all').click();
+  assert.equal(await door(page, 2).getAttribute('data-state'), 'available');
+  const keys = await page.evaluate(() => Object.keys(localStorage));
+  assert.deepEqual(keys, ['unrelated']);
+  await ctx.close();
+});
+
 await browser.close();
 console.log(failed ? `\n${failed} failing` : '\nall passing');
 process.exit(failed ? 1 : 0);
