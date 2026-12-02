@@ -10,4 +10,6 @@ const html = read('index.html')
   .replace('/*SCRIPT*/', () => js.replace(/<\/script/gi, '<\\/script'));
 mkdirSync(resolve(root, 'dist'), { recursive: true });
 writeFileSync(resolve(root, 'dist/index.html'), html);
+const frag = html.match(/<title>.*?<\/title>/s)[0] + '\n' + html.match(/<style>.*?<\/style>/s)[0] + '\n' + html.match(/<body>(.*)<\/body>/s)[1];
+writeFileSync(resolve(root, 'dist/artifact.html'), frag);
 console.log(`built dist/index.html (${(html.length / 1024).toFixed(1)} KB)`);
